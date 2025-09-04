@@ -1,7 +1,6 @@
-import axios from "axios"
+import axios from "axios";
 
-
-export const AxiosInstance = axios.create({
-  baseURL: "http://localhost:3000/api",
-  withCredentials: true, // Yeh line zaroori hai!
+export const axiosInstance = axios.create({
+  baseURL: import.meta.env.MODE === "development" ? "http://localhost:5001/api" : "/api",
+  withCredentials: true,
 });
